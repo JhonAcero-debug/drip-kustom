@@ -65,10 +65,11 @@
   .hcard::before{content:"";position:absolute;right:0;top:0;width:40px;height:40px;background:var(--acc);clip-path:polygon(0 0,100% 100%,0 100%)}
   .hcard .label{color:var(--acc)}
   .hcard ul{list-style:none;margin:20px 0 26px}
-  .hcard li{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid #2e2e2e;font-family:var(--head);font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em}
+  .hcard li{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid #2e2e2e;font-family:var(--head);font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
   .hcard li span{font-family:var(--tech);font-weight:700;font-size:.85rem;color:var(--acc)}
-  .hcard .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-  .hcard .ph b{font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:115%;font-size:1.5rem;display:block;line-height:1.1}
+  .hcard .ph{display:flex;flex-direction:column;gap:16px}
+  .hcard .ph .btn{justify-content:center}
+  .hcard .ph b{font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:110%;font-size:1.45rem;display:block;line-height:1.1;white-space:nowrap;margin-top:4px}
   .hcard .ph small{color:var(--mid)}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero::before{display:none}h1 .a::after{display:none}}
 
