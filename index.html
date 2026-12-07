@@ -1,18 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Drip Kustom | Pintura custom de motos y vehículos · La Victoria, Cundinamarca</title>
-<meta name="description" content="Drip Kustom: pintura custom de motos, cascos y vehículos en La Victoria, Cundinamarca. Cotiza por WhatsApp.">
+<meta name="description" content="Drip Kustom: pintura custom de motos, cascos y vehículos y extracción de golpes en La Victoria, Cundinamarca. Cotiza por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Rubik+Wet+Paint&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eeeeec; --bg2:#e0e0de; --ink:#0d0d0d; --ink2:#2b2b2b; --gray:#8c8c8c; --light:#d6d6d6; --mid:#bdbdbd;
     --acc:#39e13c; --acc2:#1fb424;
-    --wet:'Rubik Wet Paint',cursive; --head:'Anton',Impact,sans-serif;
+    --disp:'Archivo',Impact,sans-serif; --head:'Anton',Impact,sans-serif;
     --tech:'Chakra Petch',sans-serif; --body:'Space Grotesk',system-ui,sans-serif;
     --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
   }
@@ -29,7 +29,7 @@
   nav{position:sticky;top:0;z-index:90;background:rgba(238,238,236,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{display:flex;align-items:center;gap:8px;line-height:1}
-  .logo .t{font-family:var(--head);font-size:2rem;letter-spacing:.02em}
+  .logo .t{font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:125%;font-size:1.7rem;letter-spacing:-.01em}
   .logo .chip{font-size:.85rem;padding:3px 12px}
   .links{display:flex;gap:34px}
   .links a{position:relative;padding:4px 0}
@@ -48,21 +48,29 @@
   /* ---------- HERO ---------- */
   .hero{position:relative;padding:56px 0 30px;border-bottom:3px solid var(--ink);overflow:hidden}
   .hero::before{content:"";position:absolute;right:-60px;top:0;bottom:0;width:46%;background:var(--bg2);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr .8fr;gap:48px;align-items:center;position:relative}
   .meta{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:24px;color:var(--ink2)}
   .meta span{display:flex;align-items:center;gap:8px}
   .meta span::before{content:"";width:10px;height:10px;background:var(--acc);border:2px solid var(--ink);transform:rotate(45deg)}
-  h1{line-height:.82;position:relative}
-  h1 .a{display:block;font-family:var(--wet);font-size:clamp(5.2rem,14vw,11.5rem);font-weight:400;letter-spacing:-.01em}
-  h1 .b{display:block;font-family:var(--head);font-size:clamp(3.6rem,9.4vw,7.8rem);color:transparent;-webkit-text-stroke:3px var(--ink);letter-spacing:.03em;margin-top:34px}
-  h1 .chip{position:absolute;right:2%;bottom:-18px;font-size:clamp(1rem,1.9vw,1.4rem);transform:rotate(-6deg)}
-  .lead{max-width:470px;font-size:1.12rem;color:var(--ink2);margin:40px 0 32px}
+  h1{position:relative;isolation:isolate;font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;line-height:.86;letter-spacing:-.02em}
+  h1 .a,h1 .b{display:block;font-size:clamp(4rem,10.4vw,9.4rem)}
+  h1 .a{position:relative}
+  h1 .a::after{content:"";position:absolute;left:-28px;top:50%;width:18px;height:.16em;background:var(--acc);transform:skewX(-20deg)}
+  h1 .b{position:relative;color:var(--bg);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+  h1 .b::before{content:attr(data-t);position:absolute;left:.06em;top:.05em;z-index:-1;color:var(--acc);-webkit-text-stroke:3px var(--ink)}
+  h1 .chip{position:absolute;right:0;top:-6px;font-size:clamp(.9rem,1.5vw,1.2rem);transform:rotate(-4deg);font-stretch:100%}
+  .lead{max-width:500px;font-size:1.12rem;color:var(--ink2);margin:36px 0 32px}
   .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .art{position:relative;width:100%;max-width:590px;justify-self:end}
-  .art svg{width:100%;height:auto;display:block;overflow:visible}
-  .float{animation:fl 6s ease-in-out infinite}
-  @keyframes fl{50%{transform:translateY(-10px)}}
-  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{justify-self:center;max-width:470px}.hero::before{display:none}}
+  .hcard{position:relative;background:var(--ink);color:#fff;padding:34px 32px 30px;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+  .hcard::before{content:"";position:absolute;right:0;top:0;width:40px;height:40px;background:var(--acc);clip-path:polygon(0 0,100% 100%,0 100%)}
+  .hcard .label{color:var(--acc)}
+  .hcard ul{list-style:none;margin:20px 0 26px}
+  .hcard li{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:14px 0;border-bottom:1px solid #2e2e2e;font-family:var(--head);font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em}
+  .hcard li span{font-family:var(--tech);font-weight:700;font-size:.85rem;color:var(--acc)}
+  .hcard .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .hcard .ph b{font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:115%;font-size:1.5rem;display:block;line-height:1.1}
+  .hcard .ph small{color:var(--mid)}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero::before{display:none}h1 .a::after{display:none}}
 
   /* ---------- TICKER ---------- */
   .ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:15px 0;transform:rotate(-1.4deg);margin:30px -20px 0;border-top:4px solid var(--acc)}
@@ -131,9 +139,10 @@
   @media(max-width:560px){.steps{grid-template-columns:1fr}}
 
   /* quote band */
-  .band{background:var(--acc);color:var(--ink);padding:100px 0 110px;position:relative;text-align:center;overflow:hidden;border-block:3px solid var(--ink)}
-  .band .drip{position:absolute;left:0;top:-1px;width:100%;height:80px}
-  .band .sh{position:absolute;background:var(--ink)}
+  .band{background:var(--acc);color:var(--ink);padding:120px 0 120px;position:relative;text-align:center;overflow:hidden;clip-path:polygon(0 50px,100% 0,100% calc(100% - 50px),0 100%);margin:-20px 0}
+  .band::before,.band::after{content:"";position:absolute;height:14px;background:var(--ink);transform:skewX(-35deg)}
+  .band::before{left:-20px;top:70px;width:34%}
+  .band::after{right:-20px;bottom:70px;width:28%}
   .band q{font-family:var(--head);text-transform:uppercase;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:.98;quotes:none;display:block;max-width:1050px;margin:0 auto;position:relative}
   .band q span{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
   .band .label{margin-top:28px;display:block;position:relative}
@@ -167,7 +176,7 @@
   /* footer */
   footer{background:var(--ink);color:#fff;padding:70px 0 30px;overflow:hidden;border-top:4px solid var(--acc)}
   .big{font-family:var(--head);font-size:clamp(3.2rem,12.5vw,11.5rem);line-height:.9;color:transparent;-webkit-text-stroke:2px #fff;white-space:nowrap}
-  .big span{color:var(--acc);-webkit-text-stroke:0;font-family:var(--wet);font-weight:400}
+  .big span{color:var(--acc);-webkit-text-stroke:0;font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:125%}
   .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid #333;color:var(--mid)}
   .fbot a:hover{color:var(--acc)}
 
@@ -203,7 +212,7 @@
       <div class="meta label"><span>Pintura custom</span><span>La Victoria · Cundinamarca</span></div>
       <h1>
         <span class="a">Drip</span>
-        <span class="b">Kustom</span>
+        <span class="b" data-t="Kustom">Kustom</span>
         <span class="chip">by Hayder</span>
       </h1>
       <p class="lead">Pintura personalizada para motos, cascos y vehículos. Diseños con actitud, líneas agresivas y acabados que se notan desde lejos.</p>
@@ -213,58 +222,24 @@
       </div>
     </div>
 
-    <!-- Ilustración: casco de motocross estilo vector angular -->
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 600 600">
-        <rect x="262" y="12" width="170" height="576" fill="#d6d6d6"/>
-        <text x="347" y="572" text-anchor="middle" font-family="Anton" font-size="44" fill="#fff">DK</text>
-        <g class="float" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="6">
-          <!-- fragmentos traseros -->
-          <polygon points="478,350 592,292 528,384" fill="#39e13c"/>
-          <polygon points="510,430 596,410 548,452" fill="#39e13c"/>
-          <polygon points="470,300 566,250 486,318" fill="#0d0d0d"/>
-          <!-- cuello -->
-          <polygon points="300,415 470,420 455,468 315,472" fill="#3a3a3a"/>
-          <!-- casco -->
-          <polygon points="185,205 285,128 420,116 505,175 538,282 505,385 440,425 330,420 255,375 205,300" fill="#ececec"/>
-          <polygon points="420,126 498,180 530,282 500,378 470,330 482,240" fill="#bdbdbd" stroke="none"/>
-          <polygon points="326,160 462,148 478,176 334,190" fill="#39e13c"/>
-          <polygon points="360,300 474,268 458,302 350,328" fill="#39e13c"/>
-          <polygon points="185,205 285,128 420,116 505,175 538,282 505,385 440,425 330,420 255,375 205,300" fill="none"/>
-          <text x="352" y="252" font-family="Chakra Petch" font-weight="700" font-size="20" fill="#6b6b6b" stroke="none" transform="rotate(-8 352 252)" letter-spacing="2">DRIP/KSTM</text>
-          <circle cx="425" cy="352" r="9" fill="#2b2b2b" stroke-width="5"/>
-          <circle cx="452" cy="340" r="9" fill="#2b2b2b" stroke-width="5"/>
-          <!-- abertura de gafas -->
-          <polygon points="195,215 305,228 330,300 255,315 205,290" fill="#2b2b2b"/>
-          <polygon points="218,238 290,247 304,284 262,292 225,276" fill="#4a4a4a" stroke="none"/>
-          <!-- mentonera -->
-          <polygon points="205,300 330,318 395,395 320,450 150,470 85,448 140,385" fill="#ececec"/>
-          <polygon points="85,448 150,470 320,450 395,395 360,402 300,432 160,447" fill="#bdbdbd" stroke="none"/>
-          <polygon points="160,395 282,370 270,394 150,418" fill="#39e13c"/>
-          <polygon points="205,300 330,318 395,395 320,450 150,470 85,448 140,385" fill="none"/>
-          <polygon points="94,440 136,424 146,446 106,456" fill="#2b2b2b" stroke-width="6"/>
-          <g fill="#0d0d0d" stroke="none">
-            <circle cx="236" cy="418" r="4"/><circle cx="250" cy="415" r="4"/><circle cx="264" cy="412" r="4"/><circle cx="278" cy="409" r="4"/>
-            <circle cx="243" cy="430" r="4"/><circle cx="257" cy="427" r="4"/><circle cx="271" cy="424" r="4"/><circle cx="285" cy="421" r="4"/>
-          </g>
-          <!-- visera -->
-          <polygon points="296,134 130,100 58,134 100,168 240,196 304,178" fill="#e2e2e2"/>
-          <polygon points="58,134 100,168 240,196 304,178 240,180 110,152" fill="#bdbdbd" stroke="none"/>
-          <polygon points="142,116 248,138 242,154 130,134" fill="#39e13c" stroke-width="6"/>
-          <polygon points="296,134 130,100 58,134 100,168 240,196 304,178" fill="none"/>
-          <circle cx="270" cy="166" r="8" fill="#39e13c" stroke-width="5"/>
-          <!-- fragmentos delanteros -->
-          <polygon points="40,522 168,490 96,548" fill="#39e13c"/>
-          <polygon points="190,522 272,500 210,534" fill="#0d0d0d"/>
-          <polygon points="18,250 90,230 40,268" fill="#0d0d0d"/>
-        </g>
-      </svg>
-    </div>
+    <aside class="hcard">
+      <span class="label">Especialidades</span>
+      <ul>
+        <li><span>01</span>Pintura de motos</li>
+        <li><span>02</span>Extracción de golpes</li>
+        <li><span>03</span>Cascos custom</li>
+        <li><span>04</span>Aerografía y efectos</li>
+      </ul>
+      <div class="ph">
+        <div><small class="label">Cotiza gratis</small><b data-phone></b></div>
+        <a class="btn go" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </aside>
   </div>
 
   <div class="ticker" aria-hidden="true"><div class="tr">
-    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
-    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
+    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
+    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
   </div></div>
 </header>
 
@@ -274,10 +249,11 @@
     <div class="reveal">
       <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">01</span><h3>Motos</h3><p>Tanque, guardabarros, carenajes y piezas completas. Sólidos, metalizados y perlados.</p><span class="ar"></span></a>
       <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">02</span><h3>Cascos custom</h3><p>Gráficas, líneas, nombres y diseños únicos para que tu casco hable por ti.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">03</span><h3>Vehículos</h3><p>Pintura general o por piezas, corrección de rayones y golpes.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">04</span><h3>Aerografía</h3><p>Arte a mano, degradados, candy, camaleón y efectos especiales.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">05</span><h3>Acabados</h3><p>Barniz brillante o mate, protección UV y pulido final.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">06</span><h3>Restauración</h3><p>Lijado, masillado, fondo y color para revivir piezas viejas.</p><span class="ar"></span></a>
+      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">03</span><h3>Vehículos</h3><p>Pintura general o por piezas y corrección de rayones.</p><span class="ar"></span></a>
+      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">04</span><h3>Extracción de golpes</h3><p>Sacamos abolladuras y golpes en tanques, latas y carrocería, dejando la pieza lista para pintar.</p><span class="ar"></span></a>
+      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">05</span><h3>Aerografía</h3><p>Arte a mano, degradados, candy, camaleón y efectos especiales.</p><span class="ar"></span></a>
+      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">06</span><h3>Acabados</h3><p>Barniz brillante o mate, protección UV y pulido final.</p><span class="ar"></span></a>
+      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">07</span><h3>Restauración</h3><p>Lijado, masillado, fondo y color para revivir piezas viejas.</p><span class="ar"></span></a>
     </div>
   </div>
 </section>
@@ -312,13 +288,6 @@
 </section>
 
 <div class="band">
-  <svg class="drip" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" fill="#eeeeec">
-    <rect width="1200" height="14"/>
-    <rect x="70" width="16" height="52" rx="8"/><rect x="190" width="10" height="30" rx="5"/><rect x="300" width="20" height="72" rx="10"/>
-    <rect x="430" width="12" height="40" rx="6"/><rect x="560" width="18" height="60" rx="9"/><rect x="700" width="10" height="28" rx="5"/>
-    <rect x="810" width="22" height="76" rx="11"/><rect x="950" width="12" height="44" rx="6"/><rect x="1080" width="16" height="56" rx="8"/>
-  </svg>
-  <div class="sh" style="left:-40px;bottom:30px;width:220px;height:26px;transform:skewX(-30deg)"></div>
   <div class="wrap">
     <q>Tu moto no es igual a ninguna. <span>Tu pintura tampoco.</span></q>
     <span class="label">Drip Kustom · La Victoria, Cundinamarca</span>
