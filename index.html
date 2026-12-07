@@ -171,7 +171,9 @@
   .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid #333;color:var(--mid)}
   .fbot a:hover{color:var(--acc)}
 
-  .wa{position:fixed;right:22px;bottom:22px;z-index:95;width:62px;height:62px;background:var(--acc);display:grid;place-items:center;
+  .wa::before{content:"";position:absolute;inset:3px;background:var(--acc);clip-path:inherit}
+  .wa svg{position:relative}
+  .wa{position:fixed;right:22px;bottom:22px;z-index:95;width:62px;height:62px;background:var(--ink);display:grid;place-items:center;
       clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);transition:transform .2s}
   .wa:hover{transform:scale(1.08)}
 
@@ -317,7 +319,6 @@
     <rect x="810" width="22" height="76" rx="11"/><rect x="950" width="12" height="44" rx="6"/><rect x="1080" width="16" height="56" rx="8"/>
   </svg>
   <div class="sh" style="left:-40px;bottom:30px;width:220px;height:26px;transform:skewX(-30deg)"></div>
-  <div class="sh" style="right:-30px;top:110px;width:160px;height:20px;transform:skewX(-30deg)"></div>
   <div class="wrap">
     <q>Tu moto no es igual a ninguna. <span>Tu pintura tampoco.</span></q>
     <span class="label">Drip Kustom · La Victoria, Cundinamarca</span>
