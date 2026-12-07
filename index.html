@@ -53,7 +53,8 @@
   .meta span{display:flex;align-items:center;gap:8px}
   .meta span::before{content:"";width:10px;height:10px;background:var(--acc);border:2px solid var(--ink);transform:rotate(45deg)}
   h1{position:relative;isolation:isolate;font-family:var(--disp);font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;line-height:.86;letter-spacing:-.02em}
-  h1 .a,h1 .b{display:block;font-size:clamp(2.6rem,10.4vw,9.4rem)}
+  .hero .wrap>div:first-child{container-type:inline-size}
+  h1 .a,h1 .b{display:block;font-size:clamp(2.4rem,16.5cqi,9.4rem)}
   .hero .wrap>*{min-width:0}
   h1 .a{position:relative}
   h1 .a::after{content:"";position:absolute;left:-28px;top:50%;width:18px;height:.16em;background:var(--acc);transform:skewX(-20deg)}
@@ -92,17 +93,26 @@
   @media(max-width:760px){.shead{grid-template-columns:1fr}.shead p{text-align:left}}
 
   /* services */
-  .svc{display:grid;grid-template-columns:90px 1.1fr 1.4fr 60px;gap:24px;align-items:center;padding:28px 22px;border-bottom:2px solid var(--ink);transition:background .25s,color .25s;position:relative}
+  .svc{border-bottom:2px solid var(--ink)}
   .svc:first-child{border-top:2px solid var(--ink)}
+  .svc summary{display:grid;grid-template-columns:90px 1fr 44px;gap:24px;align-items:center;padding:24px 22px;cursor:pointer;list-style:none;transition:background .25s,color .25s}
+  .svc summary::-webkit-details-marker{display:none}
   .svc .i{font-family:var(--tech);font-weight:700;font-size:1.1rem;color:var(--gray)}
-  .svc h3{font-family:var(--head);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.9rem);text-transform:uppercase;line-height:1}
-  .svc p{color:var(--ink2)}
-  .svc .ar{width:44px;height:44px;justify-self:end;background:var(--ink);clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%);transition:transform .25s,background .25s}
-  .svc:hover{background:var(--ink);color:#fff}
-  .svc:hover p,.svc:hover .i{color:var(--light)}
-  .svc:hover .i{color:var(--acc)}
-  .svc:hover .ar{background:var(--acc);transform:translateX(6px)}
-  @media(max-width:760px){.svc{grid-template-columns:44px 1fr}.svc p{grid-column:2}.svc .ar{display:none}}
+  .svc h3{font-family:var(--head);font-weight:400;font-size:clamp(1.7rem,3.2vw,2.6rem);text-transform:uppercase;line-height:1}
+  .svc .ar{width:36px;height:36px;justify-self:end;background:var(--ink);clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%);transition:transform .25s,background .25s}
+  .svc summary:hover,.svc[open] summary{background:var(--ink);color:#fff}
+  .svc summary:hover .i,.svc[open] .i{color:var(--acc)}
+  .svc summary:hover .ar,.svc[open] .ar{background:var(--acc)}
+  .svc[open] .ar{transform:rotate(90deg)}
+  .sbody{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 22px 26px 136px;background:var(--bg2);border-top:3px solid var(--acc)}
+  .sbody p{color:var(--ink2);max-width:620px}
+  .sbody .btn{flex-shrink:0;padding:12px 22px;font-size:.88rem}
+  .svc[open] .sbody{animation:op .3s ease}
+  @keyframes op{from{opacity:0;transform:translateY(-6px)}}
+  .svc.more{display:none}
+  .svcs.all .svc.more{display:block}
+  .svc-toggle{margin-top:26px}
+  @media(max-width:760px){.svc summary{grid-template-columns:36px 1fr 30px;gap:14px;padding:20px 14px}.svc .ar{width:26px;height:26px}.sbody{flex-direction:column;align-items:flex-start;padding:18px 14px 22px 64px}}
 
   /* gallery */
   #trabajos{background:var(--ink);color:#fff}
@@ -240,23 +250,27 @@
   </div>
 
   <div class="ticker" aria-hidden="true"><div class="tr">
-    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
-    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
+    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Farolas</span><span>Exostos</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
+    <span>Motos</span><span>Cascos</span><span>Carros</span><span>Extracción de golpes</span><span>Farolas</span><span>Exostos</span><span>Aerografía</span><span>Candy</span><span>Mate</span><span>Camaleón</span><span>Restauración</span>
   </div></div>
 </header>
 
 <section id="servicios">
   <div class="wrap">
     <div class="shead reveal"><span class="n">/01</span><h2>Servicios <span class="chip">lo que hacemos</span></h2><p>Desde un retoque hasta un diseño completo hecho a mano.</p></div>
-    <div class="reveal">
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">01</span><h3>Motos</h3><p>Tanque, guardabarros, carenajes y piezas completas. Sólidos, metalizados y perlados.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">02</span><h3>Cascos custom</h3><p>Gráficas, líneas, nombres y diseños únicos para que tu casco hable por ti.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">03</span><h3>Vehículos</h3><p>Pintura general o por piezas y corrección de rayones.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">04</span><h3>Extracción de golpes</h3><p>Sacamos abolladuras y golpes en tanques, latas y carrocería, dejando la pieza lista para pintar.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">05</span><h3>Aerografía</h3><p>Arte a mano, degradados, candy, camaleón y efectos especiales.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">06</span><h3>Acabados</h3><p>Barniz brillante o mate, protección UV y pulido final.</p><span class="ar"></span></a>
-      <a class="svc" data-wa href="#" target="_blank" rel="noopener"><span class="i">07</span><h3>Restauración</h3><p>Lijado, masillado, fondo y color para revivir piezas viejas.</p><span class="ar"></span></a>
+    <div class="reveal svcs" id="svcs">
+      <details class="svc" name="svc"><summary><span class="i">01</span><h3>Pintura de motos</h3><span class="ar"></span></summary><div class="sbody"><p>Tanque, guardabarros, carenajes y piezas completas. Sólidos, metalizados y perlados.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc" name="svc"><summary><span class="i">02</span><h3>Extracción de golpes</h3><span class="ar"></span></summary><div class="sbody"><p>Sacamos abolladuras y golpes en tanques, latas y carrocería, dejando la pieza lista para pintar.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc" name="svc"><summary><span class="i">03</span><h3>Cascos custom</h3><span class="ar"></span></summary><div class="sbody"><p>Gráficas, líneas, nombres y diseños únicos para que tu casco hable por ti.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc" name="svc"><summary><span class="i">04</span><h3>Vehículos</h3><span class="ar"></span></summary><div class="sbody"><p>Pintura general o por piezas y corrección de rayones.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc" name="svc"><summary><span class="i">05</span><h3>Restauración de farolas</h3><span class="ar"></span></summary><div class="sbody"><p>Devolvemos la transparencia a farolas opacas o amarillas: lijado, pulido y protección para que vuelvan a iluminar bien.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc more" name="svc"><summary><span class="i">06</span><h3>Termocoloración de exostos</h3><span class="ar"></span></summary><div class="sbody"><p>Tonos tornasol azul, dorado y violeta en exostos y colas de escape, como el acabado de titanio quemado.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc more" name="svc"><summary><span class="i">07</span><h3>Polichado de plástico inyectado</h3><span class="ar"></span></summary><div class="sbody"><p>Recuperamos el brillo y el color de plásticos inyectados de la moto: carenajes, tapas y guardabarros.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc more" name="svc"><summary><span class="i">08</span><h3>Aerografía</h3><span class="ar"></span></summary><div class="sbody"><p>Arte a mano, degradados, candy, camaleón y efectos especiales.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc more" name="svc"><summary><span class="i">09</span><h3>Acabados</h3><span class="ar"></span></summary><div class="sbody"><p>Barniz brillante o mate, protección UV y pulido final.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
+      <details class="svc more" name="svc"><summary><span class="i">10</span><h3>Restauración de piezas</h3><span class="ar"></span></summary><div class="sbody"><p>Lijado, masillado, fondo y color para revivir piezas viejas.</p><a class="btn go" data-wa href="#" target="_blank" rel="noopener">Cotizar</a></div></details>
     </div>
+    <button class="btn alt svc-toggle" id="svcBtn" type="button">Ver todos los servicios (+5)</button>
   </div>
 </section>
 
@@ -379,6 +393,9 @@
     const modelo = v("modelo") ? ` (${v("modelo")})` : "";
     window.open(waLink(`¡Hola Drip Kustom! Soy ${v("nombre")}. Quiero pintar: ${tipo}${modelo}.\n${v("msg")}`), "_blank");
   });
+
+  const sb = document.getElementById("svcBtn"), sv = document.getElementById("svcs");
+  sb.addEventListener("click", () => { const on = sv.classList.toggle("all"); sb.textContent = on ? "Ver menos" : "Ver todos los servicios (+5)"; });
 
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), { threshold: .12 });
   $$(".reveal").forEach(el => io.observe(el));
