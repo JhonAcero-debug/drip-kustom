@@ -15,9 +15,9 @@ Usa el mismo nombre en todas: **dripkustom**. Si alguna ya está ocupada, prueba
 3. Ve a Configuración → Tipo de cuenta → **Cuenta profesional** → Empresa → Categoría "Servicio de pintura automotriz".
 4. Bio sugerida:
    ```
-   🏍️ Pintura custom de motos, cascos y vehículos
-   🎨 Candy · Mate · Camaleón · Aerografía
-   📍 La Victoria, Cundinamarca
+   🏍️ Pintura especializada, colores especiales y acabado premium
+   🎨 Candy · Mate · Camaleón · Gráficos
+   📍 Mesitas del Colegio, Cundinamarca
    💬 Cotiza por WhatsApp 👇
    ```
 5. En "Enlaces" pon la página web: https://jhonacero-debug.github.io/drip-kustom/
@@ -25,7 +25,7 @@ Usa el mismo nombre en todas: **dripkustom**. Si alguna ya está ocupada, prueba
 ## 3. Facebook (página de empresa)
 1. Desde tu Facebook personal: Menú → Páginas → **Crear nueva página**.
 2. Nombre: `Drip Kustom` · Categoría: "Taller de pintura de automóviles".
-3. Agrega dirección (La Victoria, Cundinamarca), WhatsApp, correo y la web.
+3. Agrega dirección (Mesitas del Colegio, Cundinamarca), WhatsApp, correo y la web.
 4. Conecta la página con Instagram (Configuración → Cuentas vinculadas) para publicar en las dos a la vez.
 
 ## 4. TikTok
