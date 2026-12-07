@@ -133,6 +133,19 @@
   .work h3{font-family:var(--head);font-weight:400;font-size:1.9rem;text-transform:uppercase;line-height:1;color:#fff}
   .work p{color:var(--mid);font-size:.92rem;margin-top:6px}
   @media(max-width:1000px){.works{grid-template-columns:1fr 1fr}}
+  .work .play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#fff;
+              font:700 .78rem var(--tech);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .work .play span{width:64px;height:64px;background:var(--acc);position:relative;transition:transform .2s;
+                   clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)}
+  .work .play span::after{content:"";position:absolute;left:25px;top:20px;border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
+  .work .play:hover span{transform:scale(1.1)}
+  .work.on .play{display:none}
+  .vbox{border:0;padding:0;background:transparent;margin:auto;overflow:visible;max-width:none;max-height:none}
+  .vbox::backdrop{background:rgba(0,0,0,.9)}
+  .vbox video{display:block;max-height:86vh;max-width:92vw;border:3px solid var(--acc);background:#000}
+  .vbox .x{position:absolute;right:10px;top:10px;width:42px;height:42px;border:0;background:var(--acc);color:var(--ink);font-size:1.2rem;font-weight:700;cursor:pointer;
+           clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)}
+  @media(max-width:440px){.work .play span{width:52px;height:52px}.work .play span::after{left:20px;top:15px;border-left-width:16px;border-top-width:11px;border-bottom-width:11px}}
   @media(max-width:440px){.works{gap:12px}.work .info{padding:14px 12px 18px}.work h3{font-size:1.35rem}.work p{font-size:.8rem}.work .tog{right:6px;bottom:6px;padding:8px 10px;font-size:.68rem}}
   .gnote{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .gnote b{font-family:var(--head);font-weight:400;font-size:2rem;text-transform:uppercase}
@@ -280,8 +293,9 @@
     <div class="works reveal">
       <article class="work">
         <div class="pic">
-          <img class="main" src="fotos/gn125-despues.webp" width="464" height="580" loading="lazy" decoding="async" alt="Suzuki GN 125 pintada en negro brillante, tapa lateral GN125H">
+          <img class="main" src="fotos/gn125-despues.webp" width="464" height="580" loading="lazy" decoding="async" alt="Suzuki GN 125 terminada en negro brillante">
           <img class="alt" src="fotos/gn125-antes.webp" width="720" height="900" loading="lazy" decoding="async" alt="Tapa de motor de la GN 125 antes, con la pintura desgastada">
+          <button class="play" type="button" data-v="fotos/gn125-video.mp4" aria-label="Ver video de la GN 125"><span></span>Ver video</button>
           <span class="chip st" data-a="Antes" data-b="Después">Después</span>
           <button class="btn go tog" type="button" data-a="Ver antes" data-b="Ver después">Ver antes</button>
         </div>
@@ -289,8 +303,9 @@
       </article>
       <article class="work">
         <div class="pic">
-          <img class="main" src="fotos/pulsar180-despues.webp" width="464" height="580" loading="lazy" decoding="async" alt="Tanque de Pulsar 180 repintado en negro brillante">
+          <img class="main" src="fotos/pulsar180-despues.webp" width="464" height="580" loading="lazy" decoding="async" alt="Tanque y carenajes de Pulsar 180 repintados en negro brillante">
           <img class="alt" src="fotos/pulsar180-antes.webp" width="464" height="580" loading="lazy" decoding="async" alt="Tanque de Pulsar 180 antes, con la pintura pelada">
+          <button class="play" type="button" data-v="fotos/pulsar180-video.mp4" aria-label="Ver video de la Pulsar 180"><span></span>Ver video</button>
           <span class="chip st" data-a="Antes" data-b="Después">Después</span>
           <button class="btn go tog" type="button" data-a="Ver antes" data-b="Ver después">Ver antes</button>
         </div>
@@ -393,6 +408,11 @@
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#0d0d0d"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
 </a>
 
+<dialog class="vbox" id="vbox" aria-label="Video del trabajo">
+  <video controls playsinline muted loop preload="none"></video>
+  <button class="x" type="button" aria-label="Cerrar video">✕</button>
+</dialog>
+
 <script>
   // ====== EDITA AQUÍ TUS DATOS ======
   const DATOS = {
@@ -421,6 +441,15 @@
     const modelo = v("modelo") ? ` (${v("modelo")})` : "";
     window.open(waLink(`¡Hola Drip Kustom! Soy ${v("nombre")}. Quiero pintar: ${tipo}${modelo}.\n${v("msg")}`), "_blank");
   });
+
+  // Videos: solo se descargan al tocar "Ver video"
+  const vb = document.getElementById("vbox"), vv = vb.querySelector("video");
+  $$(".work .play").forEach(b => b.addEventListener("click", () => {
+    vv.src = b.dataset.v; vb.showModal(); vv.play().catch(() => {});
+  }));
+  vb.querySelector(".x").addEventListener("click", () => vb.close());
+  vb.addEventListener("click", e => { if (e.target === vb) vb.close(); });
+  vb.addEventListener("close", () => { vv.pause(); vv.removeAttribute("src"); vv.load(); });
 
   // Galería: alternar antes/después u otra vista
   $$(".work .tog").forEach(b => b.addEventListener("click", () => {
