@@ -1,7 +1,7 @@
 # Guía: correo y redes de Drip Kustom
 
 Usa el mismo nombre en todas: **dripkustom**. Si alguna ya está ocupada, prueba en este orden:
-`drip.kustom` · `dripkustom.col` · `dripkustom_soacha`. Usa el mismo nombre en todas las redes.
+`drip.kustom` · `dripkustom.col` · `dripkustom_cund`. Usa el mismo nombre en todas las redes.
 
 ## 1. Correo (créalo primero, lo necesitas para todo lo demás)
 1. Entra a https://accounts.google.com/signup
@@ -17,7 +17,7 @@ Usa el mismo nombre en todas: **dripkustom**. Si alguna ya está ocupada, prueba
    ```
    🏍️ Pintura custom de motos, cascos y vehículos
    🎨 Candy · Mate · Camaleón · Aerografía
-   📍 La Victoria, Soacha
+   📍 La Victoria, Cundinamarca
    💬 Cotiza por WhatsApp 👇
    ```
 5. En "Enlaces" pon la página web: https://jhonacero-debug.github.io/drip-kustom/
@@ -25,7 +25,7 @@ Usa el mismo nombre en todas: **dripkustom**. Si alguna ya está ocupada, prueba
 ## 3. Facebook (página de empresa)
 1. Desde tu Facebook personal: Menú → Páginas → **Crear nueva página**.
 2. Nombre: `Drip Kustom` · Categoría: "Taller de pintura de automóviles".
-3. Agrega dirección (La Victoria, Soacha), WhatsApp, correo y la web.
+3. Agrega dirección (La Victoria, Cundinamarca), WhatsApp, correo y la web.
 4. Conecta la página con Instagram (Configuración → Cuentas vinculadas) para publicar en las dos a la vez.
 
 ## 4. TikTok
