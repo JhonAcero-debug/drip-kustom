@@ -83,7 +83,7 @@
   @keyframes mv{to{transform:translateX(-50%)}}
 
   /* ---------- SECTIONS ---------- */
-  section{padding:110px 0}
+  section{padding:110px 0;scroll-margin-top:72px}
   .shead{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:end;margin-bottom:56px;padding-bottom:18px;position:relative}
   .shead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--acc) 0 120px,var(--ink) 120px)}
   .shead .n{font-family:var(--tech);font-weight:700;font-size:1.1rem}
@@ -396,6 +396,18 @@
 
   const sb = document.getElementById("svcBtn"), sv = document.getElementById("svcs");
   sb.addEventListener("click", () => { const on = sv.classList.toggle("all"); sb.textContent = on ? "Ver menos" : "Ver todos los servicios (+5)"; });
+
+  // Abrir siempre arriba (quita #contacto de la dirección) y navegar sin cambiar la URL
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const top0 = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  top0(); window.addEventListener("load", top0); window.addEventListener("pageshow", top0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const id = a.getAttribute("href");
+    if (id.length > 1) document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
 
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), { threshold: .12 });
   $$(".reveal").forEach(el => io.observe(el));
